@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Er det Lørdag?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 12vh;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+    }
+
+    /* Subtle scanline effect */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 255, 60, 0.015) 3px,
+        rgba(0, 255, 60, 0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .question {
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      color: #00ff3c;
+      text-shadow:
+        0 0 4px #00ff3c;
+      letter-spacing: 0.08em;
+      animation: flicker 6s infinite;
+    }
+
+    .answer {
+      margin-top: 2.5rem;
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: bold;
+      letter-spacing: 0.12em;
+      animation: popIn 0.6s 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    .answer.ja {
+      color: #00ff3c;
+      text-shadow:
+        0 0 5px #00ff3c;
+    }
+
+    .answer.nei {
+      color: #ff2020;
+      text-shadow:
+        0 0 5px #ff2020;
+    }
+
+    .day-label {
+      margin-top: 1.8rem;
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      color: rgba(0, 255, 60, 0.35);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: fadeIn 1s 1.4s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      96%            { opacity: 0.85; }
+      97%            { opacity: 1; }
+      98%            { opacity: 0.7; }
+      99%            { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="question">Er det Lørdag?</div>
+    <div class="answer" id="answer"></div>
+    <div class="day-label" id="dayLabel"></div>
+  </div>
+
+  <script>
+    const days = ['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
+    const today = new Date().getDay(); // 0=Sun ... 6=Sat
+    const isSaturday = today === 6;
+
+    const answerEl  = document.getElementById('answer');
+    const dayLabelEl = document.getElementById('dayLabel');
+
+    answerEl.textContent  = isSaturday ? 'JA' : 'NEI';
+    answerEl.classList.add(isSaturday ? 'ja' : 'nei');
+    dayLabelEl.textContent = `I dag er det ${days[today]}`;
+  </script>
+</body>
+</html>
